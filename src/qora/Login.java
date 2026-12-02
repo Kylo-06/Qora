@@ -84,14 +84,6 @@ public class Login extends javax.swing.JPanel {
         loginBtn.setForeground(new java.awt.Color(255, 255, 255));
         loginBtn.setText("Log in");
         loginBtn.setBorder(null);
-        loginBtn.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                loginBtnMouseEntered(evt);
-            }
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                loginBtnMouseExited(evt);
-            }
-        });
         loginBtn.addActionListener(this::loginBtnActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -132,14 +124,6 @@ public class Login extends javax.swing.JPanel {
     private void loginBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loginBtnActionPerformed
         m.showPage("student");
     }//GEN-LAST:event_loginBtnActionPerformed
-
-    private void loginBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_loginBtnMouseExited
-
-    }//GEN-LAST:event_loginBtnMouseExited
-
-    private void loginBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_loginBtnMouseEntered
-
-    }//GEN-LAST:event_loginBtnMouseEntered
     private void createLoginUI() {
 
         leftPanel = new javax.swing.JPanel();

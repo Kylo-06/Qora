@@ -1,0 +1,2 @@
+//idNumber,username,password,role
+C0001,Chris P. Bacon,123,PRESIDENT

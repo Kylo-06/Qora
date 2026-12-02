@@ -11,31 +11,38 @@ import java.time.format.DateTimeFormatter;
 
 //open-source
 import com.github.sarxos.webcam.Webcam;
+import com.github.sarxos.webcam.WebcamPanel;
+import com.github.sarxos.webcam.WebcamResolution;
 import com.google.zxing.*;
 import com.google.zxing.client.j2se.BufferedImageLuminanceSource;
 import com.google.zxing.common.HybridBinarizer;
 
 public class ScannerWindow extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ScannerWindow.class.getName());
-
-    private DefaultListModel<String> logModel;
-    private JList<String> sessionLogList;
-    private String eventName = "No Event Selected";
-    private JLabel previewLbl;
-    private JLabel eventLbl;
-    private JLabel dateTimeLbl;
     private Webcam webcam;
-    private volatile boolean scanning = false;
+    private WebcamPanel webcamPanel;
     private Thread cameraThread;
-
-    public ScannerWindow(String eventName) {
-        this.eventName = eventName;
-        initComponents();
-    }
+    private boolean scanning = false;
+    private DefaultListModel<String> logModel = new DefaultListModel<>();
+    private JList<String> sessionLogList = new JList<>(logModel);
 
     public ScannerWindow() {
-        this("No Event Selected");
+        initComponents();
+
+        cameraPanel.setLayout(new BorderLayout());
+        previewLbl.setText("");
+        previewLbl.setHorizontalAlignment(JLabel.CENTER);
+        cameraPanel.add(previewLbl, BorderLayout.CENTER);
+
+        sessionPanel.setLayout(new BorderLayout());
+        sessionPanel.add(sessionLog, BorderLayout.NORTH);
+
+        sessionLogList = new JList<>(logModel);
+        sessionLogList.setBackground(Color.WHITE);
+        sessionPanel.add(new JScrollPane(sessionLogList), BorderLayout.CENTER);
+
+        closeCameraBtn.setEnabled(false);
+        setLocationRelativeTo(null);
     }
 
     /**
@@ -50,10 +57,11 @@ public class ScannerWindow extends javax.swing.JFrame {
         ScannerWindow = new javax.swing.JPanel();
         closeWindowBtn = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
-        jPanel3 = new javax.swing.JPanel();
+        cameraPanel = new javax.swing.JPanel();
         startCameraBtn = new javax.swing.JButton();
         closeCameraBtn = new javax.swing.JButton();
-        jPanel2 = new javax.swing.JPanel();
+        previewLbl = new javax.swing.JLabel();
+        sessionPanel = new javax.swing.JPanel();
         sessionLog = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
 
@@ -68,6 +76,7 @@ public class ScannerWindow extends javax.swing.JFrame {
         ScannerWindow.setMinimumSize(new java.awt.Dimension(1100, 700));
         ScannerWindow.setName(""); // NOI18N
         ScannerWindow.setVerifyInputWhenFocusTarget(false);
+        ScannerWindow.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         closeWindowBtn.setBackground(new java.awt.Color(0, 0, 0));
         closeWindowBtn.setFont(new java.awt.Font("Segoe UI Semibold", 0, 18)); // NOI18N
@@ -75,14 +84,17 @@ public class ScannerWindow extends javax.swing.JFrame {
         closeWindowBtn.setText("Close");
         closeWindowBtn.setBorderPainted(false);
         closeWindowBtn.addActionListener(this::closeWindowBtnActionPerformed);
+        ScannerWindow.add(closeWindowBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 23, -1, -1));
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setPreferredSize(new java.awt.Dimension(500, 500));
+        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel3.setBackground(new java.awt.Color(0, 0, 0));
-        jPanel3.setMinimumSize(new java.awt.Dimension(0, 0));
-        jPanel3.setPreferredSize(new java.awt.Dimension(400, 400));
-        jPanel3.setLayout(new java.awt.BorderLayout());
+        cameraPanel.setBackground(new java.awt.Color(0, 0, 0));
+        cameraPanel.setMinimumSize(new java.awt.Dimension(400, 300));
+        cameraPanel.setPreferredSize(new java.awt.Dimension(400, 300));
+        cameraPanel.setLayout(new java.awt.BorderLayout());
+        jPanel1.add(cameraPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 60, -1, -1));
 
         startCameraBtn.setBackground(new java.awt.Color(52, 199, 89));
         startCameraBtn.setFont(new java.awt.Font("Segoe UI Semibold", 0, 18)); // NOI18N
@@ -90,64 +102,45 @@ public class ScannerWindow extends javax.swing.JFrame {
         startCameraBtn.setText("Start Camera");
         startCameraBtn.setBorderPainted(false);
         startCameraBtn.addActionListener(this::startCameraBtnActionPerformed);
+        jPanel1.add(startCameraBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 438, -1, -1));
 
         closeCameraBtn.setBackground(new java.awt.Color(255, 255, 255));
         closeCameraBtn.setFont(new java.awt.Font("Segoe UI Semibold", 0, 18)); // NOI18N
         closeCameraBtn.setForeground(new java.awt.Color(0, 0, 0));
         closeCameraBtn.setText("Close Camera");
         closeCameraBtn.addActionListener(this::closeCameraBtnActionPerformed);
+        jPanel1.add(closeCameraBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(169, 438, -1, -1));
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(20, 20, 20)
-                        .addComponent(startCameraBtn)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(closeCameraBtn))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(44, 44, 44)
-                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(56, 56, 56))
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(26, 26, 26)
-                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(startCameraBtn)
-                    .addComponent(closeCameraBtn))
-                .addGap(30, 30, 30))
-        );
+        previewLbl.setText("jLabel1");
+        jPanel1.add(previewLbl, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 10, -1, -1));
 
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setPreferredSize(new java.awt.Dimension(600, 130));
+        ScannerWindow.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(323, 23, -1, -1));
+
+        sessionPanel.setBackground(new java.awt.Color(255, 255, 255));
+        sessionPanel.setPreferredSize(new java.awt.Dimension(600, 130));
 
         sessionLog.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
         sessionLog.setForeground(new java.awt.Color(0, 0, 0));
         sessionLog.setText("SESSION LOG");
 
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
+        javax.swing.GroupLayout sessionPanelLayout = new javax.swing.GroupLayout(sessionPanel);
+        sessionPanel.setLayout(sessionPanelLayout);
+        sessionPanelLayout.setHorizontalGroup(
+            sessionPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(sessionPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(sessionLog)
                 .addContainerGap(505, Short.MAX_VALUE))
         );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
+        sessionPanelLayout.setVerticalGroup(
+            sessionPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(sessionPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(sessionLog)
                 .addContainerGap(104, Short.MAX_VALUE))
         );
+
+        ScannerWindow.add(sessionPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(275, 541, -1, -1));
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
         jPanel4.setPreferredSize(new java.awt.Dimension(200, 50));
@@ -163,36 +156,7 @@ public class ScannerWindow extends javax.swing.JFrame {
             .addGap(0, 50, Short.MAX_VALUE)
         );
 
-        javax.swing.GroupLayout ScannerWindowLayout = new javax.swing.GroupLayout(ScannerWindow);
-        ScannerWindow.setLayout(ScannerWindowLayout);
-        ScannerWindowLayout.setHorizontalGroup(
-            ScannerWindowLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(ScannerWindowLayout.createSequentialGroup()
-                .addGap(65, 65, 65)
-                .addGroup(ScannerWindowLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, ScannerWindowLayout.createSequentialGroup()
-                        .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(58, 58, 58)
-                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(177, 177, 177)
-                        .addComponent(closeWindowBtn)
-                        .addGap(25, 25, 25))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, ScannerWindowLayout.createSequentialGroup()
-                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(225, 225, 225))))
-        );
-        ScannerWindowLayout.setVerticalGroup(
-            ScannerWindowLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(ScannerWindowLayout.createSequentialGroup()
-                .addGap(23, 23, 23)
-                .addGroup(ScannerWindowLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(closeWindowBtn)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(29, 29, 29))
-        );
+        ScannerWindow.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(65, 23, -1, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -226,93 +190,57 @@ public class ScannerWindow extends javax.swing.JFrame {
             LuminanceSource source = new BufferedImageLuminanceSource(image);
             BinaryBitmap bitmap = new BinaryBitmap(new HybridBinarizer(source));
             return new MultiFormatReader().decode(bitmap).getText();
-        } catch (NotFoundException e) {
+        } catch (ReaderException e) {
             return null;
         }
     }
 
-    private void setupScanner() {
-        previewLbl = new JLabel("Camera OFF", SwingConstants.CENTER);
-        previewLbl.setForeground(Color.WHITE);
-        previewLbl.setBackground(Color.BLACK);
-        previewLbl.setOpaque(true);
-
-        jPanel3.setLayout(new BorderLayout());
-        jPanel3.add(previewLbl, BorderLayout.CENTER);
-
-        eventLbl = new JLabel("Event: " + eventName);
-        String dateTime = LocalDateTime.now(ZoneId.of("Asia/Manila")).format(DateTimeFormatter.ofPattern("MMMM dd, yyyy | hh:mm a"));
-        dateTimeLbl = new JLabel(dateTime);
-
-        jPanel4.setLayout(new GridLayout(2, 1));
-        jPanel4.add(eventLbl);
-        jPanel4.add(dateTimeLbl);
-
-        logModel = new DefaultListModel<>();
-        sessionLogList = new JList<>(logModel);
-
-        jPanel2.setLayout(new BorderLayout());
-        jPanel2.add(sessionLog, BorderLayout.NORTH);
-        jPanel2.add(new JScrollPane(sessionLogList), BorderLayout.CENTER);
-
-        closeCameraBtn.setEnabled(false);
-        log("Scanner Window Open");
-        setLocationRelativeTo(null);
-    }
-
     private void startCamera() {
+
         if (scanning) {
             return;
         }
 
+        webcam = Webcam.getDefault();
+
+        if (webcam == null) {
+            log("No camera detected.");
+            return;
+        }
+
+        webcam.setViewSize(WebcamResolution.VGA.getSize());
+
+        webcamPanel = new WebcamPanel(webcam);
+        webcamPanel.setMirrored(true);
+
+        cameraPanel.removeAll();
+        cameraPanel.setLayout(new BorderLayout());
+        cameraPanel.add(webcamPanel, BorderLayout.CENTER);
+        cameraPanel.revalidate();
+        cameraPanel.repaint();
+
         scanning = true;
-        startCameraBtn.setEnabled(true);
-        closeCameraBtn.setEnabled(false);
+
+        startCameraBtn.setEnabled(false);
+        closeCameraBtn.setEnabled(true);
+
         log("Camera Started");
 
         cameraThread = new Thread(() -> {
-            try {
-                webcam = Webcam.getDefault();
-                if (webcam == null) {
-                    throw new Exception("No Webcam");
-                }
-                webcam.open();
 
-                while (scanning) {
-                    BufferedImage image = webcam.getImage();
-                    if (image != null) {
-                        Image scaled = image.getScaledInstance(previewLbl.getWidth(), previewLbl.getHeight(), Image.SCALE_FAST);
+            while (scanning && webcam.isOpen()) {
 
-                        SwingUtilities.invokeLater(() -> {
-                            previewLbl.setText("");
-                            previewLbl.setIcon(new ImageIcon(scaled));
-                        });
+                BufferedImage image = webcam.getImage();
 
-                        String result = decodeQRCode(image);
+                if (image != null) {
 
-                        if (result != null) {
-                            log("QR Detected: " + result);
-                            Thread.sleep(1500);
-                        }
+                    String code = decodeQRCode(image);
+
+                    if (code != null) {
+                        log("QR Scanned: " + code);
+
                     }
-                    Thread.sleep(50);
                 }
-            } catch (Exception e) {
-                JOptionPane.showMessageDialog(this, "Camera ERROR: " + e.getMessage());
-            } finally {
-                if (webcam != null && webcam.isOpen()) {
-                    webcam.close();
-                }
-
-                webcam = null;
-                scanning = false;
-
-                SwingUtilities.invokeLater(() -> {
-                    startCameraBtn.setEnabled(true);
-                    closeCameraBtn.setEnabled(false);
-                    previewLbl.setIcon(null);
-                    previewLbl.setText("Camera OFF");
-                });
             }
         });
 
@@ -320,11 +248,23 @@ public class ScannerWindow extends javax.swing.JFrame {
     }
 
     private void stopCamera() {
-        if (!scanning) {
-            return;
-        }
 
         scanning = false;
+
+        if (webcamPanel != null) {
+            webcamPanel.stop();
+            cameraPanel.remove(webcamPanel);
+            cameraPanel.revalidate();
+            cameraPanel.repaint();
+        }
+
+        if (webcam != null && webcam.isOpen()) {
+            webcam.close();
+        }
+
+        startCameraBtn.setEnabled(true);
+        closeCameraBtn.setEnabled(false);
+
         log("Camera Stopped");
     }
 
@@ -353,7 +293,7 @@ public class ScannerWindow extends javax.swing.JFrame {
                 }
             }
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
+            ex.printStackTrace();
         }
         //</editor-fold>
 
@@ -363,13 +303,14 @@ public class ScannerWindow extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel ScannerWindow;
+    private javax.swing.JPanel cameraPanel;
     private javax.swing.JButton closeCameraBtn;
     private javax.swing.JButton closeWindowBtn;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
+    private javax.swing.JLabel previewLbl;
     private javax.swing.JLabel sessionLog;
+    private javax.swing.JPanel sessionPanel;
     private javax.swing.JButton startCameraBtn;
     // End of variables declaration//GEN-END:variables
 }
