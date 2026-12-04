@@ -1,6 +1,5 @@
 package qora;
 
-import java.awt.Color;
 import javax.swing.JOptionPane;
 
 public class ManageStudent extends javax.swing.JPanel {
@@ -220,7 +219,7 @@ public class ManageStudent extends javax.swing.JPanel {
     }//GEN-LAST:event_studentsBtnActionPerformed
 
     private void logOutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logOutBtnActionPerformed
-        int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to log out?", "Log Out?", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to log out?", "Confirm Log Out", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
 
         if (confirm == JOptionPane.YES_OPTION) {
             main.showPage("login");

@@ -180,7 +180,7 @@ public class ManageAttendance extends javax.swing.JPanel {
                 .addGap(15, 15, 15))
         );
 
-        jPanel1.setBackground(new java.awt.Color(197, 233, 206));
+        jPanel1.setBackground(new java.awt.Color(244, 245, 242));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 3, 36)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(0, 0, 0));
@@ -340,7 +340,7 @@ public class ManageAttendance extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void logOutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logOutBtnActionPerformed
-        int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to log out?", "Log Out?", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to log out?", "Confirm Log Out", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
 
         if (confirm == JOptionPane.YES_OPTION) {
             main.showPage("login");

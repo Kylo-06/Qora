@@ -1,7 +1,5 @@
 package qora;
 
-import javax.swing.JOptionPane;
-
 public class Login extends javax.swing.JPanel {
 
     private Main m;

@@ -1,16 +1,6 @@
 package qora;
 
 import javax.swing.*;
-import java.awt.*;
-import java.awt.image.BufferedImage;
-import java.util.function.Consumer;
-import javax.swing.ImageIcon;
-
-//open-source
-import com.github.sarxos.webcam.Webcam;
-import com.google.zxing.*;
-import com.google.zxing.client.j2se.BufferedImageLuminanceSource;
-import com.google.zxing.common.HybridBinarizer;
 
 public class QRScanner extends javax.swing.JPanel {
 
@@ -27,18 +17,6 @@ public class QRScanner extends javax.swing.JPanel {
         attendanceModeGroupBtn.add(tgglSignOut);
         tgglSignIn.setSelected(true);
 
-    }
-
-    private String decodeQRCode(BufferedImage image) {
-        try {
-            LuminanceSource source = new BufferedImageLuminanceSource(image);
-            BinaryBitmap bitmap = new BinaryBitmap(new HybridBinarizer(source));
-            Result result = new MultiFormatReader().decode(bitmap);
-            return result.getText();
-
-        } catch (NotFoundException e) {
-            return null;
-        }
     }
 
     /**
@@ -358,7 +336,7 @@ public class QRScanner extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void logOutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logOutBtnActionPerformed
-        int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to log out?", "Log Out?", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to log out?", "Confirm Log Out", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
 
         if (confirm == JOptionPane.YES_OPTION) {
             main.showPage("login");
@@ -415,12 +393,12 @@ public class QRScanner extends javax.swing.JPanel {
 
     private void tgglSignInActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tgglSignInActionPerformed
         // TODO add your handling code here:
-        System.out.println("Sign In Selected");
+
     }//GEN-LAST:event_tgglSignInActionPerformed
 
     private void tgglSignOutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tgglSignOutActionPerformed
         // TODO add your handling code here:
-        System.out.println("Sign Out Selected");
+
     }//GEN-LAST:event_tgglSignOutActionPerformed
 
     private void qrEventSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_qrEventSearchActionPerformed
@@ -449,7 +427,14 @@ public class QRScanner extends javax.swing.JPanel {
             return;
         }
 
-        ScannerWindow scanner = new ScannerWindow();
+        String mode;
+        if (tgglSignIn.isSelected()) {
+            mode = "Sign In";
+        } else {
+            mode = "Sign Out";
+        }
+
+        ScannerWindow scanner = new ScannerWindow(mode, eventName);
         scanner.setVisible(true);
 
     }//GEN-LAST:event_openScannerBtnActionPerformed

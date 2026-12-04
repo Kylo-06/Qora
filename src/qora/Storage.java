@@ -1,11 +1,8 @@
 package qora;
 
 import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.Scanner;
 
 public class Storage {
 
@@ -40,31 +37,5 @@ public class Storage {
 
     public static File getSessionFile() {
         return sessionFile;
-    }
-
-    public static boolean unlockFile(File file) {
-        return file.setWritable(true);
-    }
-
-    public static void lockFile(File file) {
-        if (file.exists()) {
-            file.setReadOnly();
-        }
-    }
-
-    public static void hideFile(File file) {
-        try {
-            Files.setAttribute(file.toPath(), "dos:hidden", true);
-        } catch (IOException e) {
-            System.out.println("File ERROR: hideFile() in Storage");
-        }
-    }
-
-    public static void showFile(File file) {
-        try {
-            Files.setAttribute(file.toPath(), "dos:hidden", false);
-        } catch (IOException e) {
-            System.out.println("File ERROR: showFile() in Storage");
-        }
     }
 }
