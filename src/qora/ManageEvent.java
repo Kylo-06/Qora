@@ -242,6 +242,7 @@ public class ManageEvent extends javax.swing.JPanel {
         academicyrCombo.setForeground(new java.awt.Color(0, 0, 0));
         academicyrCombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "AY 2025-2026", "AY 2026-2027", "AY 2027-2028" }));
         academicyrCombo.setPreferredSize(new java.awt.Dimension(100, 24));
+        academicyrCombo.addActionListener(this::academicyrComboActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -458,7 +459,7 @@ public class ManageEvent extends javax.swing.JPanel {
         for (Event e : events) {
             if (status.equals("All") || e.getStatus().equals(status)) {
                 tblModel.addRow(new String[]{
-                    e.getEventName(), e.getDate(), e.getAcademicYear(), e.getVenue(), String.valueOf(e.isCountAbsences(), e.getStatus(),)
+                    e.getEventName(), e.getDate(), e.getAcademicYear(), e.getVenue(), String.valueOf(e.isCountAbsences()), e.getStatus()
                 });
             }
         }
@@ -493,7 +494,7 @@ public class ManageEvent extends javax.swing.JPanel {
                 return;
             }
 
-            Event e = new Event(name.getText().trim(), date.getText().trim(), venue.getText().trim(), status.getSelectedItem().toString(), academicYear.getSelectedItem().toString(), countAbsences.isSelected());
+            Event e = new Event(name.getText().trim(), date.getText().trim(), academicYear.getSelectedItem().toString(), venue.getText().trim(), countAbsences.isSelected(), status.getSelectedItem().toString());
             events.add(e);
             saveEvents();
             loadEvents();
@@ -564,7 +565,7 @@ public class ManageEvent extends javax.swing.JPanel {
             e.setDate(date.getText().trim());
             e.setVenue(venue.getText().trim());
             e.setStatus(status.getSelectedItem().toString().trim());
-            e.getAcademicYear(academicYear.getSelectedItem().toString());
+            e.setAcademicYear(academicYear.getSelectedItem().toString());
             e.setCountAbsences(countAbsences.isSelected());
         }
 
@@ -580,7 +581,7 @@ public class ManageEvent extends javax.swing.JPanel {
         for (Event e : events) {
             if (e.getEventName().toLowerCase().contains(search)) {
                 tblModel.addRow(new String[]{
-                    e.getEventName(), e.getDate(), e.getVenue(), e.getStatus(), String.valueOf(e.isCountAbsences())
+                    e.getEventName(), e.getDate(), e.getAcademicYear(), e.getVenue(), String.valueOf(e.isCountAbsences()), e.getStatus()
                 });
             }
         }
@@ -598,11 +599,25 @@ public class ManageEvent extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_eventSearchFocusLost
 
+    private void academicyrComboActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_academicyrComboActionPerformed
+        String year = academicyrCombo.getSelectedItem().toString();
+        DefaultTableModel tblModel = (DefaultTableModel) eventsTbl.getModel();
+        tblModel.setRowCount(0);
+
+        for (Event e : events) {
+            if (year.equals("All") || year.equals(e.getAcademicYear())) {
+                tblModel.addRow(new String[]{
+                    e.getEventName(), e.getDate(), e.getAcademicYear(), e.getVenue(), String.valueOf(e.isCountAbsences()), e.getStatus()
+                });
+            }
+        }
+    }//GEN-LAST:event_academicyrComboActionPerformed
+
     private void saveEvents() {
         try {
             FileWriter writer = new FileWriter(eventFile);
-            for (Event event : events) {
-                writer.write(event.toFileString() + "\n");
+            for (Event e : events) {
+                writer.write(e.toFileString() + "\n");
             }
             writer.close();
         } catch (IOException e) {
@@ -619,12 +634,12 @@ public class ManageEvent extends javax.swing.JPanel {
             while (sc.hasNextLine()) {
                 String[] data = sc.nextLine().split(",");
 
-                if (data.length == 5) {
-                    Event e = new Event(data[0], data[1], data[2], data[3], Boolean.parseBoolean(data[4]));
+                if (data.length == 6) {
+                    Event e = new Event(data[0], data[1], data[2], data[3], Boolean.parseBoolean(data[4]), data[5]);
                     events.add(e);
 
                     tblModel.addRow(new String[]{
-                        e.getEventName(), e.getDate(), e.getVenue(), e.getStatus(), String.valueOf(e.isCountAbsences())
+                        e.getEventName(), e.getDate(), e.getAcademicYear(), e.getVenue(), String.valueOf(e.isCountAbsences()), e.getStatus()
                     });
                 }
             }

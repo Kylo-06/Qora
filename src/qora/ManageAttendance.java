@@ -9,6 +9,51 @@ public class ManageAttendance extends javax.swing.JPanel {
     public ManageAttendance(Main main) {
         this.main = main;
         initComponents();
+           // TEMPORARY TEST - delete after testing
+        if (AttendanceStorage.getAll().isEmpty()) {
+            AttendanceStorage.add(new AttendanceRecord("2024-001", "Juan Dela Cruz", "Orientation",
+                    "2026-12-06", "BSIT", "1st Year", "A", "8:30", "4:30", "Present"));
+        }
+        fillFilters();
+        loadTable(AttendanceStorage.getAll());
+    }
+    public void refresh(){
+        fillFilters();
+        loadTable(AttendanceStorage.getAll());
+    }
+
+    private void loadTable(java.util.List<AttendanceRecord> list) {
+        javax.swing.table.DefaultTableModel model
+                = (javax.swing.table.DefaultTableModel) jtable.getModel();
+        model.setRowCount(0);
+        for (AttendanceRecord r : list) {
+            model.addRow(new Object[]{
+                r.getStudentId(), r.getName(), r.getEvent(),
+                r.getSignIn(), r.getSignOut(), r.getStatus()
+            });
+        }
+    }
+
+    private void fillFilters() {
+        attendance_studentTxtField.setModel(new javax.swing.DefaultComboBoxModel<>(
+                new String[]{"All", "Present", "Incomplete", "Absent"}));
+        year_leveltxtField.setModel(new javax.swing.DefaultComboBoxModel<>(
+                new String[]{"All", "1st Year", "2nd Year", "3rd Year", "4th Year"}));
+        sectiontxtField.setModel(new javax.swing.DefaultComboBoxModel<>(
+                new String[]{"All", "A", "B", "C", "D"}));
+        course_programtxtField.setModel(new javax.swing.DefaultComboBoxModel<>(
+                new String[]{"All", "BSIT", "BSCPE", "BSTM", "BSHM"}));
+
+        java.util.LinkedHashSet<String> dates = new java.util.LinkedHashSet<>();
+        dates.add("All");
+        for (AttendanceRecord r : AttendanceStorage.getAll()) {
+            dates.add(r.getEventDate());
+        }
+        event_dateTxtField.setModel(new javax.swing.DefaultComboBoxModel<>(dates.toArray(new String[0])));
+    }
+
+    private boolean matches(String selected, String value) {
+        return selected == null || selected.equals("All") || selected.equalsIgnoreCase(value);
     }
 
     /**
@@ -32,12 +77,17 @@ public class ManageAttendance extends javax.swing.JPanel {
         jPanel2 = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         search_student = new javax.swing.JTextField();
-        event_date = new javax.swing.JComboBox<>();
-        attendance_student = new javax.swing.JComboBox<>();
-        section = new javax.swing.JComboBox<>();
-        course_program = new javax.swing.JComboBox<>();
-        year_level = new javax.swing.JComboBox<>();
-        jButton1 = new javax.swing.JButton();
+        event_dateTxtField = new javax.swing.JComboBox<>();
+        attendance_studentTxtField = new javax.swing.JComboBox<>();
+        sectiontxtField = new javax.swing.JComboBox<>();
+        course_programtxtField = new javax.swing.JComboBox<>();
+        btnSearch = new javax.swing.JButton();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+        year_leveltxtField = new javax.swing.JComboBox<>();
         jScrollPane1 = new javax.swing.JScrollPane();
         jtable = new javax.swing.JTable();
 
@@ -175,7 +225,7 @@ public class ManageAttendance extends javax.swing.JPanel {
                 .addComponent(attendanceBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(qrBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 136, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(logOutBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(15, 15, 15))
         );
@@ -187,6 +237,7 @@ public class ManageAttendance extends javax.swing.JPanel {
         jLabel1.setText("Attendance Logs");
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.setForeground(new java.awt.Color(153, 153, 153));
 
         jLabel3.setForeground(new java.awt.Color(102, 102, 102));
         jLabel3.setText("Search Student or Events");
@@ -197,36 +248,48 @@ public class ManageAttendance extends javax.swing.JPanel {
         search_student.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
         search_student.addActionListener(this::search_studentActionPerformed);
 
-        event_date.setBackground(new java.awt.Color(255, 255, 255));
-        event_date.setForeground(new java.awt.Color(153, 153, 153));
-        event_date.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Event Date (yy-dd-mm)" }));
-        event_date.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        event_dateTxtField.setBackground(new java.awt.Color(255, 255, 255));
+        event_dateTxtField.setForeground(new java.awt.Color(153, 153, 153));
+        event_dateTxtField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        event_dateTxtField.addActionListener(this::event_dateTxtFieldActionPerformed);
 
-        attendance_student.setBackground(new java.awt.Color(255, 255, 255));
-        attendance_student.setForeground(new java.awt.Color(153, 153, 153));
-        attendance_student.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Attendance of Student" }));
-        attendance_student.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        attendance_studentTxtField.setBackground(new java.awt.Color(255, 255, 255));
+        attendance_studentTxtField.setForeground(new java.awt.Color(153, 153, 153));
+        attendance_studentTxtField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
 
-        section.setBackground(new java.awt.Color(255, 255, 255));
-        section.setForeground(new java.awt.Color(153, 153, 153));
-        section.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Section" }));
-        section.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        sectiontxtField.setBackground(new java.awt.Color(255, 255, 255));
+        sectiontxtField.setForeground(new java.awt.Color(153, 153, 153));
+        sectiontxtField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
 
-        course_program.setBackground(new java.awt.Color(255, 255, 255));
-        course_program.setForeground(new java.awt.Color(153, 153, 153));
-        course_program.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Course/Program" }));
-        course_program.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        course_programtxtField.setBackground(new java.awt.Color(255, 255, 255));
+        course_programtxtField.setForeground(new java.awt.Color(153, 153, 153));
+        course_programtxtField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
 
-        year_level.setBackground(new java.awt.Color(255, 255, 255));
-        year_level.setForeground(new java.awt.Color(153, 153, 153));
-        year_level.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Year Level" }));
-        year_level.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        btnSearch.setBackground(new java.awt.Color(6, 96, 251));
+        btnSearch.setForeground(new java.awt.Color(255, 255, 255));
+        btnSearch.setText("Search");
+        btnSearch.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
+        btnSearch.addActionListener(this::btnSearchActionPerformed);
 
-        jButton1.setBackground(new java.awt.Color(6, 96, 251));
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Search");
-        jButton1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        jLabel4.setForeground(new java.awt.Color(153, 153, 153));
+        jLabel4.setText("Event Date (yy-dd-mm)");
+
+        jLabel5.setForeground(new java.awt.Color(153, 153, 153));
+        jLabel5.setText("Attendance of Students");
+
+        jLabel6.setForeground(new java.awt.Color(153, 153, 153));
+        jLabel6.setText("Course/Program");
+
+        jLabel7.setForeground(new java.awt.Color(153, 153, 153));
+        jLabel7.setText("Year Level");
+
+        jLabel8.setForeground(new java.awt.Color(153, 153, 153));
+        jLabel8.setText("Section");
+
+        year_leveltxtField.setBackground(new java.awt.Color(255, 255, 255));
+        year_leveltxtField.setForeground(new java.awt.Color(153, 153, 153));
+        year_leveltxtField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        year_leveltxtField.addActionListener(this::year_leveltxtFieldActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -234,75 +297,88 @@ public class ManageAttendance extends javax.swing.JPanel {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(15, 15, 15)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel3)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(search_student, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(158, 158, 158)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(attendance_student, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(event_date, 0, 170, Short.MAX_VALUE))
-                        .addGap(18, 18, 18)
-                        .addComponent(course_program, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(29, 29, 29)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(section, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(year_level, 0, 121, Short.MAX_VALUE))))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(btnSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(search_student, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel3))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(attendance_studentTxtField, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(event_dateTxtField, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel4)
+                            .addComponent(jLabel5))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel6)
+                            .addComponent(course_programtxtField, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel8)
+                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(year_leveltxtField, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(sectiontxtField, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel7))
+                .addContainerGap())
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(15, 15, 15)
-                .addComponent(jLabel3)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(49, 49, 49)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(search_student, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(search_student, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(52, 52, 52)
-                .addComponent(section, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addContainerGap(27, Short.MAX_VALUE)
+                .addContainerGap()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(event_date, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(course_program, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(year_level, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addComponent(attendance_student, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(15, 15, 15))
-        );
-
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jLabel1))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(128, 128, 128)
-                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(238, Short.MAX_VALUE))
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addComponent(jLabel1)
-                .addGap(18, 18, 18)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(20, Short.MAX_VALUE))
+                    .addComponent(jLabel4)
+                    .addComponent(jLabel6)
+                    .addComponent(jLabel7))
+                .addGap(5, 5, 5)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(event_dateTxtField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(course_programtxtField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel3)
+                    .addComponent(year_leveltxtField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(7, 7, 7)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel5)
+                    .addComponent(jLabel8))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(attendance_studentTxtField, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(sectiontxtField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(23, 23, 23))
         );
 
         jtable.setBackground(new java.awt.Color(218, 218, 218));
         jtable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
                 {null, null, null, null, null, null},
                 {null, null, null, null, null, null},
                 {null, null, null, null, null, null},
@@ -316,6 +392,34 @@ public class ManageAttendance extends javax.swing.JPanel {
         jtable.setShowVerticalLines(true);
         jScrollPane1.setViewportView(jtable);
 
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 702, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 458, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(40, Short.MAX_VALUE))
+        );
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -323,19 +427,14 @@ public class ManageAttendance extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(sidebar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jScrollPane1))
-                .addContainerGap())
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(sidebar, javax.swing.GroupLayout.DEFAULT_SIZE, 620, Short.MAX_VALUE)
+            .addComponent(sidebar, javax.swing.GroupLayout.DEFAULT_SIZE, 687, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                .addContainerGap())
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -397,24 +496,62 @@ public class ManageAttendance extends javax.swing.JPanel {
     }//GEN-LAST:event_qrBtnMouseExited
 
     private void search_studentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_search_studentActionPerformed
-        // TODO add your handling code here:
+        btnSearchActionPerformed(evt);
     }//GEN-LAST:event_search_studentActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+        String keyword = search_student.getText().trim().toLowerCase();
+        String date = (String) event_dateTxtField.getSelectedItem();
+        String status = (String) attendance_studentTxtField.getSelectedItem();
+        String course = (String) course_programtxtField.getSelectedItem();
+        String year = (String) year_leveltxtField.getSelectedItem();
+        String section = (String) sectiontxtField.getSelectedItem();
+
+        java.util.ArrayList<AttendanceRecord> result = new java.util.ArrayList<>();
+        for (AttendanceRecord r : AttendanceStorage.getAll()) {
+            boolean textOk = keyword.isEmpty()
+                    || r.getStudentId().toLowerCase().contains(keyword)
+                    || r.getName().toLowerCase().contains(keyword)
+                    || r.getEvent().toLowerCase().contains(keyword);
+
+            if (textOk && matches(date, r.getEventDate()) && matches(status, r.getStatus())
+                    && matches(course, r.getCourse()) && matches(year, r.getYearLevel())
+                    && matches(section, r.getSection())) {
+                result.add(r);
+            }
+        }
+        loadTable(result);
+
+        if (result.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No records found.");
+        }
+    }//GEN-LAST:event_btnSearchActionPerformed
+
+    private void event_dateTxtFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_event_dateTxtFieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_event_dateTxtFieldActionPerformed
+
+    private void year_leveltxtFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_year_leveltxtFieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_year_leveltxtFieldActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton attendanceBtn;
-    private javax.swing.JComboBox<String> attendance_student;
-    private javax.swing.JComboBox<String> course_program;
-    private javax.swing.JComboBox<String> event_date;
+    private javax.swing.JComboBox<String> attendance_studentTxtField;
+    private javax.swing.JButton btnSearch;
+    private javax.swing.JComboBox<String> course_programtxtField;
+    private javax.swing.JComboBox<String> event_dateTxtField;
     private javax.swing.JButton eventsBtn;
-    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
@@ -422,9 +559,9 @@ public class ManageAttendance extends javax.swing.JPanel {
     private javax.swing.JButton logOutBtn;
     private javax.swing.JButton qrBtn;
     private javax.swing.JTextField search_student;
-    private javax.swing.JComboBox<String> section;
+    private javax.swing.JComboBox<String> sectiontxtField;
     private javax.swing.JPanel sidebar;
     private javax.swing.JButton studentsBtn;
-    private javax.swing.JComboBox<String> year_level;
+    private javax.swing.JComboBox<String> year_leveltxtField;
     // End of variables declaration//GEN-END:variables
 }

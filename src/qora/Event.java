@@ -5,16 +5,17 @@ public class Event {
     private String eventName, date, venue, status, academicYear;
     private boolean countAbsences;
 
-    public Event(String eventName, String date, String venue, String status, String academicYear, boolean countAbsences) {
+    public Event(String eventName, String date, String academicYear, String venue, boolean countAbsences, String status) {
         this.eventName = eventName;
         this.date = date;
+        this.academicYear = academicYear;
         this.venue = venue;
-        this.status = status;
         this.countAbsences = countAbsences;
+        this.status = status;
     }
 
     public String toFileString() {
-        return eventName + "," + date + "," + venue + "," + status + "," + countAbsences;
+        return eventName + "," + date + "," + academicYear + "," + venue + "," + countAbsences + "," + status;
     }
 
     public String getEventName() {

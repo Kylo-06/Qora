@@ -1,3 +1,2 @@
-//eventName, date, academicYear, venue, countAbsences, status
-Orientation,12-12-26,Quad,Completed,true
-Christmas Party,12-25-26,MCDO,Ongoing,true
+Orientation,12-12-26,AY 2026-2027,AV Hall,true,Upcoming
+sehfio,ifhqeufh,AY 2025-2026,fweifhqi,false,Completed
