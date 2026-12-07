@@ -56,7 +56,7 @@ public class ManageStudent extends javax.swing.JPanel {
         logOutBtn.setBackground(new java.awt.Color(254, 226, 226));
         logOutBtn.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         logOutBtn.setForeground(new java.awt.Color(0, 0, 0));
-        logOutBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/qora/icons/logout.png"))); // NOI18N
+        logOutBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/logout.png"))); // NOI18N
         logOutBtn.setText("Log out");
         logOutBtn.setToolTipText("");
         logOutBtn.setBorder(null);
@@ -77,7 +77,7 @@ public class ManageStudent extends javax.swing.JPanel {
         qrBtn.setBackground(new java.awt.Color(216, 223, 218));
         qrBtn.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         qrBtn.setForeground(new java.awt.Color(0, 0, 0));
-        qrBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/qora/icons/scan.png"))); // NOI18N
+        qrBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/scan.png"))); // NOI18N
         qrBtn.setText("QR Scanner");
         qrBtn.setAlignmentX(0.5F);
         qrBtn.setBorder(null);
@@ -98,7 +98,7 @@ public class ManageStudent extends javax.swing.JPanel {
         attendanceBtn.setBackground(new java.awt.Color(216, 223, 218));
         attendanceBtn.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         attendanceBtn.setForeground(new java.awt.Color(0, 0, 0));
-        attendanceBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/qora/icons/check.png"))); // NOI18N
+        attendanceBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/check.png"))); // NOI18N
         attendanceBtn.setText("Attendance");
         attendanceBtn.setAlignmentX(0.5F);
         attendanceBtn.setBorder(null);
@@ -118,7 +118,7 @@ public class ManageStudent extends javax.swing.JPanel {
         eventsBtn.setBackground(new java.awt.Color(216, 223, 218));
         eventsBtn.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         eventsBtn.setForeground(new java.awt.Color(0, 0, 0));
-        eventsBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/qora/icons/event.png"))); // NOI18N
+        eventsBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/event.png"))); // NOI18N
         eventsBtn.setText("Events");
         eventsBtn.setAlignmentX(0.5F);
         eventsBtn.setBorder(null);
@@ -138,7 +138,7 @@ public class ManageStudent extends javax.swing.JPanel {
         studentsBtn.setBackground(new java.awt.Color(255, 255, 255));
         studentsBtn.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         studentsBtn.setForeground(new java.awt.Color(0, 0, 0));
-        studentsBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/qora/icons/education.png"))); // NOI18N
+        studentsBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/education.png"))); // NOI18N
         studentsBtn.setText("Students");
         studentsBtn.setAlignmentX(0.5F);
         studentsBtn.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 3, 0, 0, new java.awt.Color(45, 64, 54)));

@@ -45,10 +45,9 @@ public class QRScanner extends javax.swing.JPanel {
         tgglSignIn = new javax.swing.JToggleButton();
         tgglSignOut = new javax.swing.JToggleButton();
         jLabel4 = new javax.swing.JLabel();
-        qrEventSearch = new javax.swing.JTextField();
         openScannerBtn = new javax.swing.JButton();
+        qrEventSearch = new javax.swing.JTextField();
         jLabel1 = new javax.swing.JLabel();
-        lblCamera = new javax.swing.JLabel();
 
         popupMenu1.setLabel("popupMenu1");
 
@@ -64,7 +63,7 @@ public class QRScanner extends javax.swing.JPanel {
         logOutBtn.setBackground(new java.awt.Color(254, 226, 226));
         logOutBtn.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         logOutBtn.setForeground(new java.awt.Color(0, 0, 0));
-        logOutBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/qora/icons/logout.png"))); // NOI18N
+        logOutBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/logout.png"))); // NOI18N
         logOutBtn.setText("Log out");
         logOutBtn.setToolTipText("");
         logOutBtn.setBorder(null);
@@ -85,7 +84,7 @@ public class QRScanner extends javax.swing.JPanel {
         qrBtn.setBackground(new java.awt.Color(255, 255, 255));
         qrBtn.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         qrBtn.setForeground(new java.awt.Color(0, 0, 0));
-        qrBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/qora/icons/scan.png"))); // NOI18N
+        qrBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/scan.png"))); // NOI18N
         qrBtn.setText("QR Scanner");
         qrBtn.setAlignmentX(0.5F);
         qrBtn.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 3, 0, 0, new java.awt.Color(45, 64, 54)));
@@ -98,7 +97,7 @@ public class QRScanner extends javax.swing.JPanel {
         attendanceBtn.setBackground(new java.awt.Color(216, 223, 218));
         attendanceBtn.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         attendanceBtn.setForeground(new java.awt.Color(0, 0, 0));
-        attendanceBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/qora/icons/check.png"))); // NOI18N
+        attendanceBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/check.png"))); // NOI18N
         attendanceBtn.setText("Attendance");
         attendanceBtn.setAlignmentX(0.5F);
         attendanceBtn.setBorder(null);
@@ -118,7 +117,7 @@ public class QRScanner extends javax.swing.JPanel {
         eventsBtn.setBackground(new java.awt.Color(216, 223, 218));
         eventsBtn.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         eventsBtn.setForeground(new java.awt.Color(0, 0, 0));
-        eventsBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/qora/icons/event.png"))); // NOI18N
+        eventsBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/event.png"))); // NOI18N
         eventsBtn.setText("Events");
         eventsBtn.setAlignmentX(0.5F);
         eventsBtn.setBorder(null);
@@ -138,7 +137,7 @@ public class QRScanner extends javax.swing.JPanel {
         studentsBtn.setBackground(new java.awt.Color(216, 223, 218));
         studentsBtn.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         studentsBtn.setForeground(new java.awt.Color(0, 0, 0));
-        studentsBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/qora/icons/education.png"))); // NOI18N
+        studentsBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/education.png"))); // NOI18N
         studentsBtn.setText("Students");
         studentsBtn.setAlignmentX(0.5F);
         studentsBtn.setBorder(null);
@@ -246,16 +245,20 @@ public class QRScanner extends javax.swing.JPanel {
         jLabel4.setForeground(new java.awt.Color(0, 0, 0));
         jLabel4.setText("Attendance Mode");
 
-        qrEventSearch.setText("Search Event");
-        qrEventSearch.addActionListener(this::qrEventSearchActionPerformed);
-
         openScannerBtn.setBackground(new java.awt.Color(52, 199, 89));
-        openScannerBtn.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        openScannerBtn.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
         openScannerBtn.setForeground(new java.awt.Color(255, 255, 255));
         openScannerBtn.setText("Open Scanner");
         openScannerBtn.setToolTipText("");
         openScannerBtn.setBorderPainted(false);
+        openScannerBtn.setPreferredSize(new java.awt.Dimension(130, 34));
         openScannerBtn.addActionListener(this::openScannerBtnActionPerformed);
+
+        qrEventSearch.setBackground(new java.awt.Color(255, 255, 255));
+        qrEventSearch.setText("Search Event");
+        qrEventSearch.setMinimumSize(new java.awt.Dimension(0, 0));
+        qrEventSearch.setPreferredSize(new java.awt.Dimension(165, 30));
+        qrEventSearch.addActionListener(this::qrEventSearchActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -267,41 +270,36 @@ public class QRScanner extends javax.swing.JPanel {
                     .addComponent(jLabel3)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(6, 6, 6)
-                        .addComponent(qrEventSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 54, Short.MAX_VALUE)
+                        .addComponent(qrEventSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 49, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel4)
-                        .addContainerGap(327, Short.MAX_VALUE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(modeContainer, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(openScannerBtn)
-                        .addGap(25, 25, 25))))
+                    .addComponent(jLabel4)
+                    .addComponent(modeContainer, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(129, 129, 129)
+                .addComponent(openScannerBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(20, 20, 20))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(openScannerBtn)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel4))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(modeContainer, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(qrEventSearch))))
-                .addContainerGap(24, Short.MAX_VALUE))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(modeContainer, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(qrEventSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(31, 31, 31)
+                        .addComponent(openScannerBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(19, Short.MAX_VALUE))
         );
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(0, 0, 0));
         jLabel1.setText("QR Attendance Scanner");
-
-        lblCamera.setBackground(new java.awt.Color(0, 0, 0));
-        lblCamera.setForeground(new java.awt.Color(0, 0, 0));
-        lblCamera.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -311,15 +309,13 @@ public class QRScanner extends javax.swing.JPanel {
                 .addComponent(sidebar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
+                        .addGap(51, 51, 51)
+                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 49, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jLabel1)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(51, 51, 51)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblCamera, javax.swing.GroupLayout.PREFERRED_SIZE, 400, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(0, 49, Short.MAX_VALUE))))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -329,8 +325,6 @@ public class QRScanner extends javax.swing.JPanel {
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(lblCamera, javax.swing.GroupLayout.PREFERRED_SIZE, 400, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
@@ -449,7 +443,6 @@ public class QRScanner extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JToggleButton jToggleButton1;
-    private javax.swing.JLabel lblCamera;
     private java.awt.List list1;
     private javax.swing.JButton logOutBtn;
     private javax.swing.JPanel modeContainer;

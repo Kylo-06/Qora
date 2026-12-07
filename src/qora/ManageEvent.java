@@ -1,14 +1,28 @@
 package qora;
 
+import java.awt.GridLayout;
 import javax.swing.JOptionPane;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Scanner;
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 
 public class ManageEvent extends javax.swing.JPanel {
 
     private Main main;
+    private File eventFile = Storage.getEventFile();
+    private ArrayList<Event> events = new ArrayList<>();
 
     public ManageEvent(Main main) {
         this.main = main;
         initComponents();
+        loadEvents();
+
+        eventsTbl.getTableHeader().setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14));
+        eventsTbl.getTableHeader().setReorderingAllowed(false);
     }
 
     /**
@@ -28,6 +42,17 @@ public class ManageEvent extends javax.swing.JPanel {
         eventsBtn = new javax.swing.JButton();
         studentsBtn = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
+        statusCombo = new javax.swing.JComboBox<>();
+        deleteBtn = new javax.swing.JButton();
+        eventSearch = new javax.swing.JTextField();
+        academicyrCombo = new javax.swing.JComboBox<>();
+        eventsLbl = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        eventsTbl = new javax.swing.JTable();
+        createEventBtn = new javax.swing.JButton();
+        editEventBtn = new javax.swing.JButton();
+        scanAttendanceBtn = new javax.swing.JButton();
 
         jPanel1.setBackground(new java.awt.Color(163, 176, 167));
 
@@ -51,7 +76,7 @@ public class ManageEvent extends javax.swing.JPanel {
         logOutBtn.setBackground(new java.awt.Color(254, 226, 226));
         logOutBtn.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         logOutBtn.setForeground(new java.awt.Color(0, 0, 0));
-        logOutBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/qora/icons/logout.png"))); // NOI18N
+        logOutBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/logout.png"))); // NOI18N
         logOutBtn.setText("Log out");
         logOutBtn.setToolTipText("");
         logOutBtn.setBorder(null);
@@ -72,7 +97,7 @@ public class ManageEvent extends javax.swing.JPanel {
         qrBtn.setBackground(new java.awt.Color(216, 223, 218));
         qrBtn.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         qrBtn.setForeground(new java.awt.Color(0, 0, 0));
-        qrBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/qora/icons/scan.png"))); // NOI18N
+        qrBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/scan.png"))); // NOI18N
         qrBtn.setText("QR Scanner");
         qrBtn.setAlignmentX(0.5F);
         qrBtn.setBorder(null);
@@ -93,7 +118,7 @@ public class ManageEvent extends javax.swing.JPanel {
         attendanceBtn.setBackground(new java.awt.Color(216, 223, 218));
         attendanceBtn.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         attendanceBtn.setForeground(new java.awt.Color(0, 0, 0));
-        attendanceBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/qora/icons/check.png"))); // NOI18N
+        attendanceBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/check.png"))); // NOI18N
         attendanceBtn.setText("Attendance");
         attendanceBtn.setAlignmentX(0.5F);
         attendanceBtn.setBorder(null);
@@ -113,7 +138,7 @@ public class ManageEvent extends javax.swing.JPanel {
         eventsBtn.setBackground(new java.awt.Color(255, 255, 255));
         eventsBtn.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         eventsBtn.setForeground(new java.awt.Color(0, 0, 0));
-        eventsBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/qora/icons/event.png"))); // NOI18N
+        eventsBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/event.png"))); // NOI18N
         eventsBtn.setText("Events");
         eventsBtn.setAlignmentX(0.5F);
         eventsBtn.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 3, 0, 0, new java.awt.Color(45, 64, 54)));
@@ -125,7 +150,7 @@ public class ManageEvent extends javax.swing.JPanel {
         studentsBtn.setBackground(new java.awt.Color(216, 223, 218));
         studentsBtn.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         studentsBtn.setForeground(new java.awt.Color(0, 0, 0));
-        studentsBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/qora/icons/education.png"))); // NOI18N
+        studentsBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/education.png"))); // NOI18N
         studentsBtn.setText("Students");
         studentsBtn.setAlignmentX(0.5F);
         studentsBtn.setBorder(null);
@@ -182,17 +207,172 @@ public class ManageEvent extends javax.swing.JPanel {
                 .addGap(15, 15, 15))
         );
 
+        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.setPreferredSize(new java.awt.Dimension(700, 80));
+
+        statusCombo.setBackground(new java.awt.Color(255, 255, 255));
+        statusCombo.setForeground(new java.awt.Color(0, 0, 0));
+        statusCombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Upcoming", "Ongoing", "Completed" }));
+        statusCombo.setPreferredSize(new java.awt.Dimension(100, 24));
+        statusCombo.addActionListener(this::statusComboActionPerformed);
+
+        deleteBtn.setBackground(new java.awt.Color(255, 204, 203));
+        deleteBtn.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        deleteBtn.setForeground(new java.awt.Color(255, 56, 60));
+        deleteBtn.setText("Delete");
+        deleteBtn.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 71, 76), 2));
+        deleteBtn.setPreferredSize(new java.awt.Dimension(80, 30));
+        deleteBtn.addActionListener(this::deleteBtnActionPerformed);
+
+        eventSearch.setBackground(new java.awt.Color(255, 255, 255));
+        eventSearch.setForeground(new java.awt.Color(142, 142, 147));
+        eventSearch.setText("Search Events...");
+        eventSearch.setPreferredSize(new java.awt.Dimension(165, 30));
+        eventSearch.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                eventSearchFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                eventSearchFocusLost(evt);
+            }
+        });
+        eventSearch.addActionListener(this::eventSearchActionPerformed);
+
+        academicyrCombo.setBackground(new java.awt.Color(255, 255, 255));
+        academicyrCombo.setForeground(new java.awt.Color(0, 0, 0));
+        academicyrCombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "AY 2025-2026", "AY 2026-2027", "AY 2027-2028" }));
+        academicyrCombo.setPreferredSize(new java.awt.Dimension(100, 24));
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(22, 22, 22)
+                .addComponent(eventSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(45, 45, 45)
+                .addComponent(academicyrCombo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(26, 26, 26)
+                .addComponent(statusCombo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 146, Short.MAX_VALUE)
+                .addComponent(deleteBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(16, 16, 16))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addContainerGap(29, Short.MAX_VALUE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(statusCombo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(deleteBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(eventSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(academicyrCombo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(20, 20, 20))
+        );
+
+        eventsLbl.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        eventsLbl.setForeground(new java.awt.Color(0, 0, 0));
+        eventsLbl.setText("Events");
+
+        jScrollPane1.setBackground(new java.awt.Color(255, 255, 255));
+
+        eventsTbl.setBackground(new java.awt.Color(255, 255, 255));
+        eventsTbl.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        eventsTbl.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
+            },
+            new String [] {
+                "Event Name", "Date", "Academic Year", "Venue", "Count Absences", "Status"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        eventsTbl.setAutoscrolls(false);
+        eventsTbl.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        eventsTbl.setIntercellSpacing(new java.awt.Dimension(2, 2));
+        eventsTbl.setRowHeight(26);
+        eventsTbl.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        eventsTbl.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        eventsTbl.setShowGrid(true);
+        jScrollPane1.setViewportView(eventsTbl);
+
+        createEventBtn.setBackground(new java.awt.Color(52, 199, 89));
+        createEventBtn.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        createEventBtn.setForeground(new java.awt.Color(255, 255, 255));
+        createEventBtn.setText("+ Create Event");
+        createEventBtn.setBorderPainted(false);
+        createEventBtn.setPreferredSize(new java.awt.Dimension(140, 34));
+        createEventBtn.addActionListener(this::createEventBtnActionPerformed);
+
+        editEventBtn.setBackground(new java.awt.Color(255, 255, 255));
+        editEventBtn.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        editEventBtn.setForeground(new java.awt.Color(0, 0, 0));
+        editEventBtn.setText("Edit Event");
+        editEventBtn.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(52, 199, 89), 2));
+        editEventBtn.setPreferredSize(new java.awt.Dimension(115, 34));
+        editEventBtn.addActionListener(this::editEventBtnActionPerformed);
+
+        scanAttendanceBtn.setBackground(new java.awt.Color(0, 0, 0));
+        scanAttendanceBtn.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        scanAttendanceBtn.setForeground(new java.awt.Color(255, 255, 255));
+        scanAttendanceBtn.setText("Scan Attendance");
+        scanAttendanceBtn.setPreferredSize(new java.awt.Dimension(160, 34));
+        scanAttendanceBtn.addActionListener(this::scanAttendanceBtnActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(sidebar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 800, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(44, 44, 44)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 700, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addComponent(eventsLbl)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(scanAttendanceBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(editEventBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(createEventBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(56, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(sidebar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(10, 10, 10)
+                        .addComponent(eventsLbl)
+                        .addGap(26, 26, 26))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(createEventBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(editEventBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(scanAttendanceBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1)
+                .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -252,15 +432,226 @@ public class ManageEvent extends javax.swing.JPanel {
         qrBtn.setBackground(new java.awt.Color(216, 223, 218));
     }//GEN-LAST:event_qrBtnMouseExited
 
+    private void deleteBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBtnActionPerformed
+        int row = eventsTbl.getSelectedRow();
+
+        if (row == -1) {
+            JOptionPane.showMessageDialog(this, "Please Select an Event First.");
+            return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(this, "Do you want to Delete this Event?", "Delete Event", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        if (confirm == JOptionPane.YES_OPTION) {
+            events.remove(row);
+            saveEvents();
+            loadEvents();
+
+            JOptionPane.showMessageDialog(this, "Event Deleted Successfully");
+        }
+    }//GEN-LAST:event_deleteBtnActionPerformed
+
+    private void statusComboActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_statusComboActionPerformed
+        String status = statusCombo.getSelectedItem().toString();
+        DefaultTableModel tblModel = (DefaultTableModel) eventsTbl.getModel();
+        tblModel.setRowCount(0);
+
+        for (Event e : events) {
+            if (status.equals("All") || e.getStatus().equals(status)) {
+                tblModel.addRow(new String[]{
+                    e.getEventName(), e.getDate(), e.getAcademicYear(), e.getVenue(), String.valueOf(e.isCountAbsences(), e.getStatus(),)
+                });
+            }
+        }
+    }//GEN-LAST:event_statusComboActionPerformed
+
+    private void createEventBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createEventBtnActionPerformed
+        JTextField name = new JTextField();
+        JTextField date = new JTextField();
+        JTextField venue = new JTextField();
+        JComboBox<String> academicYear = new JComboBox<>(new String[]{"AY 2025-2026", "AY 2026-2027", "AY 2027-2028"});
+        JComboBox<String> status = new JComboBox<>(new String[]{"Upcoming", "Ongoing", "Completed"});
+        JCheckBox countAbsences = new JCheckBox("Count Absences");
+
+        JPanel panel = new JPanel(new java.awt.GridLayout(0, 1));
+
+        panel.add(new JLabel("Event Name:"));
+        panel.add(name);
+        panel.add(new JLabel("Date:"));
+        panel.add(date);
+        panel.add(new JLabel("Venue:"));
+        panel.add(venue);
+        panel.add(new JLabel("Academic Year:"));
+        panel.add(academicYear);
+        panel.add(new JLabel("Status:"));
+        panel.add(status);
+        panel.add(countAbsences);
+
+        int choice = JOptionPane.showConfirmDialog(this, panel, "Create Event", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE, null);
+        if (choice == JOptionPane.OK_OPTION) {
+            if (name.getText().trim().isEmpty() || date.getText().trim().isEmpty() || venue.getText().trim().isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Fill up all the Fields.");
+                return;
+            }
+
+            Event e = new Event(name.getText().trim(), date.getText().trim(), venue.getText().trim(), status.getSelectedItem().toString(), academicYear.getSelectedItem().toString(), countAbsences.isSelected());
+            events.add(e);
+            saveEvents();
+            loadEvents();
+        }
+    }//GEN-LAST:event_createEventBtnActionPerformed
+
+    private void scanAttendanceBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_scanAttendanceBtnActionPerformed
+        int row = eventsTbl.getSelectedRow();
+        if (row == -1) {
+            JOptionPane.showMessageDialog(this, "Please Select an Event First.");
+            return;
+        }
+
+        String eventName = eventsTbl.getValueAt(row, 0).toString();
+
+        String[] options = {"Sign In", "Sign Out"};
+
+        int choice = JOptionPane.showOptionDialog(this, "Choose Attendance Mode:", "Attendance Mode", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
+
+        if (choice == -1) {
+            return;
+        }
+
+        ScannerWindow scanner = new ScannerWindow(options[choice], eventName);
+        scanner.setVisible(true);
+    }//GEN-LAST:event_scanAttendanceBtnActionPerformed
+
+    private void editEventBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editEventBtnActionPerformed
+        int row = eventsTbl.getSelectedRow();
+
+        if (row == -1) {
+            JOptionPane.showMessageDialog(this, "Please Select an Event First.");
+            return;
+        }
+
+        Event e = events.get(row);
+
+        JTextField name = new JTextField(e.getEventName());
+        JTextField date = new JTextField(e.getDate());
+        JTextField venue = new JTextField(e.getVenue());
+        JComboBox<String> status = new JComboBox<>(new String[]{"Upcoming", "Ongoing", "Completed"});
+        JComboBox<String> academicYear = new JComboBox<>(new String[]{"AY 2025-2026", "AY 2026-2027", "AY 2027-2028"});
+        status.setSelectedItem(e.getStatus());
+        JCheckBox countAbsences = new JCheckBox("Count Absences", e.isCountAbsences());
+
+        JPanel panel = new JPanel(new GridLayout(0, 1));
+        panel.add(new JLabel("Event Name:"));
+        panel.add(name);
+        panel.add(new JLabel("Date:"));
+        panel.add(date);
+        panel.add(new JLabel("Venue:"));
+        panel.add(venue);
+        panel.add(new JLabel("Academic Year:"));
+        panel.add(academicYear);
+        panel.add(new JLabel("Status:"));
+        panel.add(status);
+        panel.add(countAbsences);
+
+        int choice = JOptionPane.showConfirmDialog(this, panel, "Edit Event", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE, null);
+
+        if (choice == JOptionPane.OK_OPTION) {
+            if (name.getText().trim().isEmpty() || date.getText().trim().isEmpty() || venue.getText().trim().isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Fill up all the Fields.");
+                return;
+            }
+
+            e.setEventName(name.getText().trim());
+            e.setDate(date.getText().trim());
+            e.setVenue(venue.getText().trim());
+            e.setStatus(status.getSelectedItem().toString().trim());
+            e.getAcademicYear(academicYear.getSelectedItem().toString());
+            e.setCountAbsences(countAbsences.isSelected());
+        }
+
+        saveEvents();
+        loadEvents();
+    }//GEN-LAST:event_editEventBtnActionPerformed
+
+    private void eventSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_eventSearchActionPerformed
+        String search = eventSearch.getText().toLowerCase().trim();
+        DefaultTableModel tblModel = (DefaultTableModel) eventsTbl.getModel();
+        tblModel.setRowCount(0);
+
+        for (Event e : events) {
+            if (e.getEventName().toLowerCase().contains(search)) {
+                tblModel.addRow(new String[]{
+                    e.getEventName(), e.getDate(), e.getVenue(), e.getStatus(), String.valueOf(e.isCountAbsences())
+                });
+            }
+        }
+    }//GEN-LAST:event_eventSearchActionPerformed
+
+    private void eventSearchFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_eventSearchFocusGained
+        if (eventSearch.getText().equals("Search Events...")) {
+            eventSearch.setText("");
+        }
+    }//GEN-LAST:event_eventSearchFocusGained
+
+    private void eventSearchFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_eventSearchFocusLost
+        if (eventSearch.getText().isEmpty()) {
+            eventSearch.setText("Search Events...");
+        }
+    }//GEN-LAST:event_eventSearchFocusLost
+
+    private void saveEvents() {
+        try {
+            FileWriter writer = new FileWriter(eventFile);
+            for (Event event : events) {
+                writer.write(event.toFileString() + "\n");
+            }
+            writer.close();
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage());
+        }
+    }
+
+    private void loadEvents() {
+        events.clear();
+        DefaultTableModel tblModel = (DefaultTableModel) eventsTbl.getModel();
+        tblModel.setRowCount(0);
+
+        try (Scanner sc = new Scanner(eventFile)) {
+            while (sc.hasNextLine()) {
+                String[] data = sc.nextLine().split(",");
+
+                if (data.length == 5) {
+                    Event e = new Event(data[0], data[1], data[2], data[3], Boolean.parseBoolean(data[4]));
+                    events.add(e);
+
+                    tblModel.addRow(new String[]{
+                        e.getEventName(), e.getDate(), e.getVenue(), e.getStatus(), String.valueOf(e.isCountAbsences())
+                    });
+                }
+            }
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage());
+        }
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JComboBox<String> academicyrCombo;
     private javax.swing.JButton attendanceBtn;
+    private javax.swing.JButton createEventBtn;
+    private javax.swing.JButton deleteBtn;
+    private javax.swing.JButton editEventBtn;
+    private javax.swing.JTextField eventSearch;
     private javax.swing.JButton eventsBtn;
+    private javax.swing.JLabel eventsLbl;
+    private javax.swing.JTable eventsTbl;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JButton logOutBtn;
     private javax.swing.JButton qrBtn;
+    private javax.swing.JButton scanAttendanceBtn;
     private javax.swing.JPanel sidebar;
+    private javax.swing.JComboBox<String> statusCombo;
     private javax.swing.JButton studentsBtn;
     // End of variables declaration//GEN-END:variables
 }

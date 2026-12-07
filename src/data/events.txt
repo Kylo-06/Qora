@@ -1,0 +1,3 @@
+//eventName, date, academicYear, venue, countAbsences, status
+Orientation,12-12-26,Quad,Completed,true
+Christmas Party,12-25-26,MCDO,Ongoing,true
