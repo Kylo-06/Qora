@@ -67,7 +67,6 @@ public class ManageAttendance extends javax.swing.JPanel {
 
         sidebar = new javax.swing.JPanel();
         logOutBtn = new javax.swing.JButton();
-        qrBtn = new javax.swing.JButton();
         attendanceBtn = new javax.swing.JButton();
         eventsBtn = new javax.swing.JButton();
         studentsBtn = new javax.swing.JButton();
@@ -116,27 +115,6 @@ public class ManageAttendance extends javax.swing.JPanel {
             }
         });
         logOutBtn.addActionListener(this::logOutBtnActionPerformed);
-
-        qrBtn.setBackground(new java.awt.Color(216, 223, 218));
-        qrBtn.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        qrBtn.setForeground(new java.awt.Color(0, 0, 0));
-        qrBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/scan.png"))); // NOI18N
-        qrBtn.setText("QR Scanner");
-        qrBtn.setAlignmentX(0.5F);
-        qrBtn.setBorder(null);
-        qrBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        qrBtn.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
-        qrBtn.setIconTextGap(10);
-        qrBtn.setPreferredSize(new java.awt.Dimension(250, 40));
-        qrBtn.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                qrBtnMouseEntered(evt);
-            }
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                qrBtnMouseExited(evt);
-            }
-        });
-        qrBtn.addActionListener(this::qrBtnActionPerformed);
 
         attendanceBtn.setBackground(new java.awt.Color(255, 255, 255));
         attendanceBtn.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
@@ -205,7 +183,6 @@ public class ManageAttendance extends javax.swing.JPanel {
                 .addGap(23, 23, 23)
                 .addGroup(sidebarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel2)
-                    .addComponent(qrBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(logOutBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(attendanceBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(eventsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -223,14 +200,13 @@ public class ManageAttendance extends javax.swing.JPanel {
                 .addComponent(eventsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(attendanceBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(qrBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 268, Short.MAX_VALUE)
                 .addComponent(logOutBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(15, 15, 15))
         );
 
         jPanel1.setBackground(new java.awt.Color(244, 245, 242));
+        jPanel1.setPreferredSize(new java.awt.Dimension(1100, 700));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 3, 36)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(0, 0, 0));
@@ -397,17 +373,15 @@ public class ManageAttendance extends javax.swing.JPanel {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(12, 12, 12)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
-            .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel1)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 702, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 702, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(0, 73, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -416,8 +390,8 @@ public class ManageAttendance extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 458, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(40, Short.MAX_VALUE))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -427,14 +401,14 @@ public class ManageAttendance extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(sidebar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 787, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(sidebar, javax.swing.GroupLayout.DEFAULT_SIZE, 687, Short.MAX_VALUE)
+            .addComponent(sidebar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 694, Short.MAX_VALUE)
+                .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -445,11 +419,6 @@ public class ManageAttendance extends javax.swing.JPanel {
             main.showPage("login");
         }
     }//GEN-LAST:event_logOutBtnActionPerformed
-
-    private void qrBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_qrBtnActionPerformed
-        main.showPage("qr");
-
-    }//GEN-LAST:event_qrBtnActionPerformed
 
     private void attendanceBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_attendanceBtnActionPerformed
         main.showPage("attendance");
@@ -486,14 +455,6 @@ public class ManageAttendance extends javax.swing.JPanel {
     private void eventsBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_eventsBtnMouseExited
         eventsBtn.setBackground(new java.awt.Color(216, 223, 218));
     }//GEN-LAST:event_eventsBtnMouseExited
-
-    private void qrBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_qrBtnMouseEntered
-        qrBtn.setBackground(new java.awt.Color(255, 255, 255));
-    }//GEN-LAST:event_qrBtnMouseEntered
-
-    private void qrBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_qrBtnMouseExited
-        qrBtn.setBackground(new java.awt.Color(216, 223, 218));
-    }//GEN-LAST:event_qrBtnMouseExited
 
     private void search_studentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_search_studentActionPerformed
         btnSearchActionPerformed(evt);
@@ -557,7 +518,6 @@ public class ManageAttendance extends javax.swing.JPanel {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jtable;
     private javax.swing.JButton logOutBtn;
-    private javax.swing.JButton qrBtn;
     private javax.swing.JTextField search_student;
     private javax.swing.JComboBox<String> sectiontxtField;
     private javax.swing.JPanel sidebar;

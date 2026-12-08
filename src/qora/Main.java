@@ -21,17 +21,16 @@ public class Main {
         ManageStudent student = new ManageStudent(this);
         ManageEvent event = new ManageEvent(this);
         ManageAttendance attendance = new ManageAttendance(this);
-        QRScanner qr = new QRScanner(this);
 
         panel.add(login, "login");
         panel.add(student, "student");
         panel.add(event, "event");
         panel.add(attendance, "attendance");
-        panel.add(qr, "qr");
 
         frame.add(panel);
 
         frame.setSize(1100, 700);
+        frame.setResizable(false);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);

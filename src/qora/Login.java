@@ -72,6 +72,8 @@ public class Login extends javax.swing.JPanel {
 
         setBackground(new java.awt.Color(163, 176, 172));
         setForeground(new java.awt.Color(244, 245, 242));
+        setMaximumSize(new java.awt.Dimension(0, 0));
+        setMinimumSize(new java.awt.Dimension(1100, 700));
         setName(""); // NOI18N
         setPreferredSize(new java.awt.Dimension(1100, 700));
 
