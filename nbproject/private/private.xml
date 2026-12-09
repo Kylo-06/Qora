@@ -6,14 +6,18 @@
             <file>file:/C:/Users/DIRK%20ANGELO%20PLACIO/Documents/NetBeansProjects/Qora/src/qora/Main.java</file>
             <file>file:/C:/Users/DIRK%20ANGELO%20PLACIO/Documents/NetBeansProjects/Qora/src/qora/Login.java</file>
             <file>file:/C:/Users/DIRK%20ANGELO%20PLACIO/Documents/NetBeansProjects/Qora/src/qora/ManageStudent.java</file>
+            <file>file:/C:/Users/DIRK%20ANGELO%20PLACIO/Documents/NetBeansProjects/Qora/src/qora/Student.java</file>
             <file>file:/C:/Users/DIRK%20ANGELO%20PLACIO/Documents/NetBeansProjects/Qora/src/qora/ManageEvent.java</file>
             <file>file:/C:/Users/DIRK%20ANGELO%20PLACIO/Documents/NetBeansProjects/Qora/src/qora/Event.java</file>
             <file>file:/C:/Users/DIRK%20ANGELO%20PLACIO/Documents/NetBeansProjects/Qora/src/qora/ManageAttendance.java</file>
-            <file>file:/C:/Users/DIRK%20ANGELO%20PLACIO/Documents/NetBeansProjects/Qora/src/qora/AttendanceRecord.java</file>
             <file>file:/C:/Users/DIRK%20ANGELO%20PLACIO/Documents/NetBeansProjects/Qora/src/qora/ScannerWindow.java</file>
-            <file>file:/C:/Users/DIRK%20ANGELO%20PLACIO/Documents/NetBeansProjects/Qora/src/qora/Storage.java</file>
+            <file>file:/C:/Users/DIRK%20ANGELO%20PLACIO/Documents/NetBeansProjects/Qora/src/qora/AttendanceRecord.java</file>
             <file>file:/C:/Users/DIRK%20ANGELO%20PLACIO/Documents/NetBeansProjects/Qora/src/qora/AttendanceStorage.java</file>
+            <file>file:/C:/Users/DIRK%20ANGELO%20PLACIO/Documents/NetBeansProjects/Qora/src/qora/Storage.java</file>
+            <file>file:/C:/Users/DIRK%20ANGELO%20PLACIO/Documents/NetBeansProjects/Qora/src/data/attendance.txt</file>
             <file>file:/C:/Users/DIRK%20ANGELO%20PLACIO/Documents/NetBeansProjects/Qora/src/data/events.txt</file>
+            <file>file:/C:/Users/DIRK%20ANGELO%20PLACIO/Documents/NetBeansProjects/Qora/src/data/accounts.txt</file>
+            <file>file:/C:/Users/DIRK%20ANGELO%20PLACIO/Documents/NetBeansProjects/Qora/src/data/students.txt</file>
         </group>
     </open-files>
 </project-private>

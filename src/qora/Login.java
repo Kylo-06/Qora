@@ -1,11 +1,17 @@
 package qora;
 
+import javax.swing.JOptionPane;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.File;
+
 public class Login extends javax.swing.JPanel {
 
-    private Main m;
+    private Main main;
 
-    public Login(Main m) {
-        this.m = m;
+    public Login(Main main) {
+        this.main = main;
         initComponents();
         createLoginUI();
     }
@@ -123,7 +129,62 @@ public class Login extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void loginBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loginBtnActionPerformed
-        m.showPage("student");
+        File file = Storage.getAccountFile();
+        String idNumber = idField.getText().trim();
+        String password = new String(passwordField.getPassword());
+
+        if (idNumber.isEmpty() && password.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Please Enter Your ID Number and Password.");
+            return;
+        }
+
+        if (idNumber.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Please Enter Your ID Number.");
+            idField.requestFocus();
+            return;
+        } else if (password.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Please Enter Your Password.");
+            passwordField.requestFocus();
+            return;
+        }
+
+        try {
+            BufferedReader reader = new BufferedReader(new FileReader(Storage.getAccountFile()));
+
+            String line;
+            boolean loggedIn = false;
+
+            while ((line = reader.readLine()) != null) {
+                String[] account = line.split(",");
+
+                if (account.length == 4 && account[0].equalsIgnoreCase(idNumber)) {
+                    if (account[2].equals(password)) {
+                        JOptionPane.showMessageDialog(this, "Welcome, " + account[3] + " " + account[1] + "!");
+                        loggedIn = true;
+                        break;
+                    } else {
+                        JOptionPane.showMessageDialog(this, "Incorrect Password.");
+                        passwordField.setText("");
+                        reader.close();
+                        return;
+                    }
+                }
+            }
+
+            reader.close();
+
+            if (loggedIn) {
+                passwordField.setText("");
+                main.showPage("student");
+            } else {
+                JOptionPane.showMessageDialog(this, "ID Number Not Found.");
+                idField.requestFocus();
+            }
+
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Unable To Access Account");
+        }
+
     }//GEN-LAST:event_loginBtnActionPerformed
     private void createLoginUI() {
 

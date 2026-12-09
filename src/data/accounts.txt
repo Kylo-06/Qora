@@ -1,2 +1,2 @@
-//idNumber,username,password,role
 C0001,Chris P. Bacon,123,PRESIDENT
+C2,Huss Huss Huss,1,VICE-PRESIDENT

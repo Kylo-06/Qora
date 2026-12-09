@@ -1,5 +1,6 @@
 package qora;
 
+import java.util.ArrayList;
 import javax.swing.JOptionPane;
 
 public class ManageAttendance extends javax.swing.JPanel {
@@ -9,15 +10,17 @@ public class ManageAttendance extends javax.swing.JPanel {
     public ManageAttendance(Main main) {
         this.main = main;
         initComponents();
-           // TEMPORARY TEST - delete after testing
-        if (AttendanceStorage.getAll().isEmpty()) {
-            AttendanceStorage.add(new AttendanceRecord("2024-001", "Juan Dela Cruz", "Orientation",
-                    "2026-12-06", "BSIT", "1st Year", "A", "8:30", "4:30", "Present"));
-        }
+
+        // TEMPORARY TEST - delete after testing
+//        if (AttendanceStorage.getAll().isEmpty()) {
+//            AttendanceStorage.add(new AttendanceRecord("2024-001", "Juan Dela Cruz", "Orientation",
+//                    "2026-12-06", "BSIT", "1st Year", "A", "8:30", "4:30", "Present"));
+//        }
         fillFilters();
         loadTable(AttendanceStorage.getAll());
     }
-    public void refresh(){
+
+    public void refresh() {
         fillFilters();
         loadTable(AttendanceStorage.getAll());
     }
@@ -46,8 +49,8 @@ public class ManageAttendance extends javax.swing.JPanel {
 
         java.util.LinkedHashSet<String> dates = new java.util.LinkedHashSet<>();
         dates.add("All");
-        for (AttendanceRecord r : AttendanceStorage.getAll()) {
-            dates.add(r.getEventDate());
+        for (Event e : main.getManageEvent().getEvents()) {
+            dates.add(e.getEventName() + " - " + e.getDate());
         }
         event_dateTxtField.setModel(new javax.swing.DefaultComboBoxModel<>(dates.toArray(new String[0])));
     }
@@ -232,14 +235,17 @@ public class ManageAttendance extends javax.swing.JPanel {
         attendance_studentTxtField.setBackground(new java.awt.Color(255, 255, 255));
         attendance_studentTxtField.setForeground(new java.awt.Color(153, 153, 153));
         attendance_studentTxtField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        attendance_studentTxtField.addActionListener(this::attendance_studentTxtFieldActionPerformed);
 
         sectiontxtField.setBackground(new java.awt.Color(255, 255, 255));
         sectiontxtField.setForeground(new java.awt.Color(153, 153, 153));
         sectiontxtField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        sectiontxtField.addActionListener(this::sectiontxtFieldActionPerformed);
 
         course_programtxtField.setBackground(new java.awt.Color(255, 255, 255));
         course_programtxtField.setForeground(new java.awt.Color(153, 153, 153));
         course_programtxtField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        course_programtxtField.addActionListener(this::course_programtxtFieldActionPerformed);
 
         btnSearch.setBackground(new java.awt.Color(6, 96, 251));
         btnSearch.setForeground(new java.awt.Color(255, 255, 255));
@@ -497,6 +503,17 @@ public class ManageAttendance extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_year_leveltxtFieldActionPerformed
 
+    private void course_programtxtFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_course_programtxtFieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_course_programtxtFieldActionPerformed
+
+    private void sectiontxtFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sectiontxtFieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_sectiontxtFieldActionPerformed
+
+    private void attendance_studentTxtFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_attendance_studentTxtFieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_attendance_studentTxtFieldActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton attendanceBtn;

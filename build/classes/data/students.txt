@@ -1,0 +1,5 @@
+1,Alex Crichton,BSIT,1st Year,A,0
+2,SHEAN,BSIT,2nd Year,B,0
+3,Calvin Harris,BSIT,3rd Year,C,0
+4,Wiz Khalifa,BSIT,4th Year,D,0
+5,Moira Dela Torre,BSTM,4th Year,D,0

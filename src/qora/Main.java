@@ -11,16 +11,21 @@ public class Main {
     JPanel panel;
     CardLayout cLayout;
 
+    Login login;
+    ManageStudent student;
+    ManageEvent event;
+    ManageAttendance attendance;
+
     public Main() {
         frame = new JFrame("Qora");
 
         cLayout = new CardLayout();
         panel = new JPanel(cLayout);
 
-        Login login = new Login(this);
-        ManageStudent student = new ManageStudent(this);
-        ManageEvent event = new ManageEvent(this);
-        ManageAttendance attendance = new ManageAttendance(this);
+        login = new Login(this);
+        student = new ManageStudent(this);
+        event = new ManageEvent(this);
+        attendance = new ManageAttendance(this);
 
         panel.add(login, "login");
         panel.add(student, "student");
@@ -38,6 +43,18 @@ public class Main {
 
     public void showPage(String page) {
         cLayout.show(panel, page);
+    }
+
+    public ManageEvent getManageEvent() {
+        return event;
+    }
+
+    public ManageStudent getManageStudent() {
+        return student;
+    }
+
+    public ManageAttendance getManageAttendance() {
+        return attendance;
     }
 
     public static void main(String[] args) {

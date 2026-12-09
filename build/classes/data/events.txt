@@ -1,2 +1,2 @@
-Orientation,12-12-26,AY 2026-2027,AV Hall,true,Upcoming
-sehfio,ifhqeufh,AY 2025-2026,fweifhqi,false,Completed
+there,12 / 31 / 2027,AY 2025-2026,here,false,Completed
+orientation,12 / 10 / 2026,AY 2025-2026,kalbo,true,Completed

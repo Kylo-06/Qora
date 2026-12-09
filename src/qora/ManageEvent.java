@@ -5,6 +5,8 @@ import javax.swing.JOptionPane;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Scanner;
 import javax.swing.*;
@@ -249,12 +251,14 @@ public class ManageEvent extends javax.swing.JPanel {
                     .addComponent(jLabel3))
                 .addGap(26, 26, 26)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel1)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(statusCombo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 156, Short.MAX_VALUE)
-                        .addComponent(deleteBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap())
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 147, Short.MAX_VALUE)
+                        .addComponent(deleteBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(15, 15, 15))))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -269,8 +273,8 @@ public class ManageEvent extends javax.swing.JPanel {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(statusCombo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(academicyrCombo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(deleteBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(eventSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(eventSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(deleteBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(20, 20, 20))
         );
 
@@ -443,22 +447,18 @@ public class ManageEvent extends javax.swing.JPanel {
     }//GEN-LAST:event_deleteBtnActionPerformed
 
     private void statusComboActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_statusComboActionPerformed
-        String status = statusCombo.getSelectedItem().toString();
-        DefaultTableModel tblModel = (DefaultTableModel) eventsTbl.getModel();
-        tblModel.setRowCount(0);
-
-        for (Event e : events) {
-            if (status.equals("All") || e.getStatus().equals(status)) {
-                tblModel.addRow(new String[]{
-                    e.getEventName(), e.getDate(), e.getAcademicYear(), e.getVenue(), String.valueOf(e.isCountAbsences()), e.getStatus()
-                });
-            }
-        }
+        filterEvents();
     }//GEN-LAST:event_statusComboActionPerformed
 
     private void createEventBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createEventBtnActionPerformed
         JTextField name = new JTextField();
-        JTextField date = new JTextField();
+
+        SimpleDateFormat sdf = new SimpleDateFormat("MM / dd / yyyy");
+        sdf.setLenient(false);
+        JFormattedTextField date = new JFormattedTextField(sdf);
+        date.setValue(new java.util.Date());
+        date.setColumns(10);
+
         JTextField venue = new JTextField();
         JComboBox<String> academicYear = new JComboBox<>(new String[]{"AY 2025-2026", "AY 2026-2027", "AY 2027-2028"});
         JComboBox<String> status = new JComboBox<>(new String[]{"Upcoming", "Ongoing", "Completed"});
@@ -468,7 +468,7 @@ public class ManageEvent extends javax.swing.JPanel {
 
         panel.add(new JLabel("Event Name:"));
         panel.add(name);
-        panel.add(new JLabel("Date:"));
+        panel.add(new JLabel("Date (mm / dd / yyyy):"));
         panel.add(date);
         panel.add(new JLabel("Venue:"));
         panel.add(venue);
@@ -480,12 +480,20 @@ public class ManageEvent extends javax.swing.JPanel {
 
         int choice = JOptionPane.showConfirmDialog(this, panel, "Create Event", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE, null);
         if (choice == JOptionPane.OK_OPTION) {
-            if (name.getText().trim().isEmpty() || date.getText().trim().isEmpty() || venue.getText().trim().isEmpty()) {
+            if (name.getText().trim().isEmpty() || venue.getText().trim().isEmpty()) {
                 JOptionPane.showMessageDialog(this, "Fill up all the Fields.");
                 return;
             }
 
-            Event e = new Event(name.getText().trim(), date.getText().trim(), academicYear.getSelectedItem().toString(), venue.getText().trim(), countAbsences.isSelected(), status.getSelectedItem().toString());
+            try {
+                sdf.parse(date.getText());
+            } catch (ParseException e) {
+                JOptionPane.showMessageDialog(this, "Please Enter A Valid Date (mm/dd/yyyy)");
+                return;
+            }
+
+            String eventDate = new SimpleDateFormat("MM/dd/yyyy").format(date.getValue());
+            Event e = new Event(name.getText().trim(), eventDate, academicYear.getSelectedItem().toString(), venue.getText().trim(), countAbsences.isSelected(), status.getSelectedItem().toString());
             events.add(e);
             saveEvents();
             loadEvents();
@@ -494,14 +502,24 @@ public class ManageEvent extends javax.swing.JPanel {
 
     private void scanAttendanceBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_scanAttendanceBtnActionPerformed
         int row = eventsTbl.getSelectedRow();
+
         if (row == -1) {
             JOptionPane.showMessageDialog(this, "Please Select an Event First.");
             return;
         }
 
+        String status = eventsTbl.getValueAt(row, 5).toString();
+        boolean countAbsences = Boolean.parseBoolean(eventsTbl.getValueAt(row, 4).toString());
         String eventName = eventsTbl.getValueAt(row, 0).toString();
-
         String[] options = {"Sign In", "Sign Out"};
+
+        if (!status.equalsIgnoreCase("Ongoing")) {
+            JOptionPane.showMessageDialog(this, "Attendace Scanning Is Only Available For Ongoing Events.");
+            return;
+        } else if (!countAbsences) {
+            JOptionPane.showMessageDialog(this, "Count Absences Are Not Enabled.");
+            return;
+        }
 
         int choice = JOptionPane.showOptionDialog(this, "Choose Attendance Mode:", "Attendance Mode", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
 
@@ -526,7 +544,13 @@ public class ManageEvent extends javax.swing.JPanel {
         Event e = events.get(row);
 
         JTextField name = new JTextField(e.getEventName());
-        JTextField date = new JTextField(e.getDate());
+
+        SimpleDateFormat sdf = new SimpleDateFormat("MM / dd / yyyy");
+        sdf.setLenient(false);
+        JFormattedTextField date = new JFormattedTextField(sdf);
+        date.setValue(new java.util.Date());
+        date.setColumns(10);
+
         JTextField venue = new JTextField(e.getVenue());
         JComboBox<String> status = new JComboBox<>(new String[]{"Upcoming", "Ongoing", "Completed"});
         JComboBox<String> academicYear = new JComboBox<>(new String[]{"AY 2025-2026", "AY 2026-2027", "AY 2027-2028"});
@@ -536,7 +560,7 @@ public class ManageEvent extends javax.swing.JPanel {
         JPanel panel = new JPanel(new GridLayout(0, 1));
         panel.add(new JLabel("Event Name:"));
         panel.add(name);
-        panel.add(new JLabel("Date:"));
+        panel.add(new JLabel("Date (mm / dd / yyyy):"));
         panel.add(date);
         panel.add(new JLabel("Venue:"));
         panel.add(venue);
@@ -549,8 +573,15 @@ public class ManageEvent extends javax.swing.JPanel {
         int choice = JOptionPane.showConfirmDialog(this, panel, "Edit Event", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE, null);
 
         if (choice == JOptionPane.OK_OPTION) {
-            if (name.getText().trim().isEmpty() || date.getText().trim().isEmpty() || venue.getText().trim().isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Fill up all the Fields.");
+            if (name.getText().trim().isEmpty() || venue.getText().trim().isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Fill Up All The Fields.");
+                return;
+            }
+
+            try {
+                sdf.parse(date.getText());
+            } catch (ParseException x) {
+                JOptionPane.showMessageDialog(this, "Please Enter A Valid Date (mm/dd/yyyy)");
                 return;
             }
 
@@ -593,18 +624,27 @@ public class ManageEvent extends javax.swing.JPanel {
     }//GEN-LAST:event_eventSearchFocusLost
 
     private void academicyrComboActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_academicyrComboActionPerformed
+        filterEvents();
+    }//GEN-LAST:event_academicyrComboActionPerformed
+
+    private void filterEvents() {
         String year = academicyrCombo.getSelectedItem().toString();
+        String status = statusCombo.getSelectedItem().toString();
+
         DefaultTableModel tblModel = (DefaultTableModel) eventsTbl.getModel();
         tblModel.setRowCount(0);
 
         for (Event e : events) {
             if (year.equals("All") || year.equals(e.getAcademicYear())) {
-                tblModel.addRow(new String[]{
-                    e.getEventName(), e.getDate(), e.getAcademicYear(), e.getVenue(), String.valueOf(e.isCountAbsences()), e.getStatus()
-                });
+                if (status.equals("All") || status.equals(e.getStatus())) {
+                    tblModel.addRow(new String[]{
+                        e.getEventName(), e.getDate(), e.getAcademicYear(), e.getVenue(), String.valueOf(e.isCountAbsences()), e.getStatus()
+                    });
+
+                }
             }
         }
-    }//GEN-LAST:event_academicyrComboActionPerformed
+    }
 
     private void saveEvents() {
         try {
@@ -623,7 +663,8 @@ public class ManageEvent extends javax.swing.JPanel {
         DefaultTableModel tblModel = (DefaultTableModel) eventsTbl.getModel();
         tblModel.setRowCount(0);
 
-        try (Scanner sc = new Scanner(eventFile)) {
+        try {
+            Scanner sc = new Scanner(eventFile);
             while (sc.hasNextLine()) {
                 String[] data = sc.nextLine().split(",");
 
@@ -639,6 +680,10 @@ public class ManageEvent extends javax.swing.JPanel {
         } catch (IOException e) {
             JOptionPane.showMessageDialog(this, e.getMessage());
         }
+    }
+
+    public ArrayList<Event> getEvents() {
+        return events;
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

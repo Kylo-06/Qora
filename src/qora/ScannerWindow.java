@@ -227,20 +227,6 @@ public class ScannerWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_closeCameraBtnActionPerformed
 
     private void startCameraBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_startCameraBtnActionPerformed
-        startCamera();
-    }//GEN-LAST:event_startCameraBtnActionPerformed
-
-    private String decodeQRCode(BufferedImage image) {
-        try {
-            LuminanceSource source = new BufferedImageLuminanceSource(image);
-            BinaryBitmap bitmap = new BinaryBitmap(new HybridBinarizer(source));
-            return new MultiFormatReader().decode(bitmap).getText();
-        } catch (ReaderException e) {
-            return null;
-        }
-    }
-
-    private void startCamera() {
 
         if (isScanning) {
             return;
@@ -283,7 +269,7 @@ public class ScannerWindow extends javax.swing.JFrame {
                     String code = decodeQRCode(image);
 
                     if (code != null && !code.equals(lastCode)) {
-                        log(attendanceMode + ": " + code);
+                        recordAttendance(code);
                         lastCode = code;
                     }
 
@@ -301,6 +287,16 @@ public class ScannerWindow extends javax.swing.JFrame {
         });
 
         cameraThread.start();
+    }//GEN-LAST:event_startCameraBtnActionPerformed
+
+    private String decodeQRCode(BufferedImage image) {
+        try {
+            LuminanceSource source = new BufferedImageLuminanceSource(image);
+            BinaryBitmap bitmap = new BinaryBitmap(new HybridBinarizer(source));
+            return new MultiFormatReader().decode(bitmap).getText();
+        } catch (ReaderException e) {
+            return null;
+        }
     }
 
     private void stopCamera() {
@@ -322,6 +318,56 @@ public class ScannerWindow extends javax.swing.JFrame {
         closeCameraBtn.setEnabled(false);
 
         log("Camera Stopped");
+    }
+
+    private void recordAttendance(String studentID) {
+        Student s = main.getManageStudent().getStudentByID(studentID);
+
+        if (s == null) {
+            log("Student Not Found: " + studentID);
+            return;
+        }
+
+        AttendanceRecord record = null;
+
+        for (AttendanceRecord r : AttendanceStorage.getAll()) {
+            if (r.getStudentId().equals(studentID) && r.getEvent().equals(eventName)) {
+                record = r;
+                break;
+            }
+        }
+
+        String time = new SimpleDateFormat("hh:mm a").format(new Date());
+        String date = new SimpleDateFormat("MM dd, yyyy").format(new Date());
+
+        if (attendanceMode.equals("Sign In")) {
+            if (record != null) {
+                log("Already Signed In: " + s.getName());
+                return;
+            }
+
+            record = new AttendanceRecord(s.getStudentID(), s.getName(), eventName, date, s.getCourse(), s.getYearLevel(), s.getSection(), time, "", "Incomplete");
+            AttendanceStorage.add(record);
+            log("Signed In: " + s.getName());
+        } else {
+            if (record == null) {
+                log("No Sign In Found: " + s.getName());
+                return;
+            }
+
+            if (!record.getSignOut().isEmpty()) {
+                log("Already Signed Out: " + s.getName());
+                return;
+            }
+
+            record.setSignOut(time);
+            record.setStatus("Present");
+
+            AttendanceStorage.save();
+            log("Signed Out: " + s.getName());
+        }
+
+        main.getManageAttendance().refresh();
     }
 
     private void log(String message) {
